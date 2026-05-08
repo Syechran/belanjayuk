@@ -1,0 +1,50 @@
+﻿@model BelanjaYuk.Web.Models.ProductViewModel
+
+@{
+    ViewData["Title"] = "Edit Produk";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="IdProduct" />
+            <input type="hidden" asp-for="IdUserSeller" />
+            <input type="hidden" asp-for="IsActive" />
+
+
+            <div class="form-group mb-2">
+                <label asp-for="ProductName"></label>
+                <input asp-for="ProductName" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="ProductDesc"></label>
+                <textarea asp-for="ProductDesc" class="form-control"></textarea>
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Price"></label>
+                <input asp-for="Price" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="IdCategory"></label>
+                <input asp-for="IdCategory" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="Stock"></label>
+                <input asp-for="Stock" class="form-control" />
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Simpan Perubahan" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* Kita matikan lagi untuk sementara *@
+@* @section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} *@

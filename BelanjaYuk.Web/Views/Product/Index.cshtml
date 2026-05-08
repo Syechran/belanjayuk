@@ -1,0 +1,40 @@
+﻿@model IEnumerable<BelanjaYuk.Web.Models.Product>
+
+@{
+    ViewData["Title"] = "Manajemen Produk";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="AddProduct" class="btn btn-primary">Tambah Produk Baru</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nama Produk</th>
+            <th>Deskripsi</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                <td>@Html.DisplayFor(modelItem => item.ProductDesc)</td>
+                <td>@item.Price.ToString("C", new System.Globalization.CultureInfo("id-ID"))</td>
+                <td>@Html.DisplayFor(modelItem => item.Stock)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdProduct" class="btn btn-sm btn-secondary">Edit</a> |
+                    <form asp-action="Delete" method="post" onsubmit="return confirm('Apakah Anda yakin ingin menghapus produk ini?');">
+                        <input type="hidden" name="id" value="@item.IdProduct" />
+                        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

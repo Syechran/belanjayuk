@@ -1,0 +1,39 @@
+﻿html
+@model IEnumerable<BelanjaYuk.Web.Models.Product>
+
+@{
+    ViewData["Title"] = "Beranda";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Selamat Datang di BelanjaYuk</h1>
+    <p>Lihat produk-produk terbaru kami.</p>
+</div>
+
+<hr />
+
+<h3>Daftar Produk</h3>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text">@product.ProductDesc</p>
+                        <p class="card-text"><strong>Harga:</strong> @product.Price.ToString("C", new System.Globalization.CultureInfo("id-ID"))</p>
+                        <p class="card-text"><small class="text-muted">Stok: @product.Stock</small></p>
+                        <a href="#" class="btn btn-primary">Tambah ke Keranjang</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>Gagal memuat produk atau tidak ada produk yang tersedia.</p>
+}
